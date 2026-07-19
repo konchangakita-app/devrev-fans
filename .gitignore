@@ -1,0 +1,29 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+vault.json
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# Runtime outputs
+code/out/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Evaluation artifacts (local only)
+evaluation_results.json
+
+# DevRev local
+.devrev/

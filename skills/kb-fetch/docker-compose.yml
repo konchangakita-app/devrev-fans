@@ -1,0 +1,33 @@
+version: '3.8'
+
+x-base: &base
+  image: python:3.11-slim
+  working_dir: /app
+  volumes:
+    - ./code:/app:ro
+    - ./code/out:/app/out:rw
+    - ../pat-manager/scripts:/scripts:ro
+  environment:
+    - DEVREV_PAT=${DEVREV_PAT}
+    - DEVREV_ORG=${DEVREV_ORG}
+    - DEVREV_API_BASE=${DEVREV_API_BASE:-https://app.devrev.ai/api/gateway/internal}
+    - PYTHONPATH=/scripts
+    - PYTHONUNBUFFERED=1
+  network_mode: host
+
+services:
+  fetch:
+    <<: *base
+    command: python3 fetch_articles.py
+
+  bodies:
+    <<: *base
+    environment:
+      - DEVREV_PAT=${DEVREV_PAT}
+      - DEVREV_ORG=${DEVREV_ORG}
+      - DEVREV_API_BASE=${DEVREV_API_BASE:-https://app.devrev.ai/api/gateway/internal}
+      - FETCH_BODIES=1
+      - FETCH_ARTICLE_DELAY_MS=${FETCH_ARTICLE_DELAY_MS:-150}
+      - PYTHONPATH=/scripts
+      - PYTHONUNBUFFERED=1
+    command: python3 fetch_articles.py
