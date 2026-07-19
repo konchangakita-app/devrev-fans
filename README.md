@@ -2,10 +2,19 @@
 
 DevRev Computer Agent 向けスキル集（konchangakita-app organization）
 
+> **大前提: このリポジトリは [DevRev Computer](https://devrev.ai/computer) 専用です。**
+>
+> ここに含まれるスキルは **DevRev Computer Agent** 上で動作することを前提に設計・テストされています。
+> Claude Code や Cursor 向けのスキルは [devrev-claude](https://github.com/konchangakita-app/devrev-claude) を参照してください。
+
 ## 概要
 
 このリポジトリは、DevRev Computer Agent が直接使用できるスキルを開発・公開するプロジェクトです。
 [devrev-claude](https://github.com/konchangakita-app/devrev-claude) の Claude Code 向けスキルを Computer 向けに移植・最適化したものです。
+
+**対象ランタイム**: DevRev Computer Agent のみ
+**インストール先**: `~/.devrev/computer/<identity>/skills/`
+**非対象**: Claude Code（`~/.claude/skills/`）、Cursor（`~/.cursor/skills/`）
 
 ## スキル一覧
 
